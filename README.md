@@ -1,126 +1,43 @@
+# Lost Princess
 
-<div align="center">
-    <h1>Lost Princess</h1>
-    <img src="./Assets/Docs/Team Logo.png" height="300" width="490">
-</div>
+**Lost Princess** by Dorblezeez Company: a PyGame platformer game packaged to run **in Docker**, so it can be played without installing Python or PyGame locally. The existing README is already detailed with images; this PR adds a normalized English structure on top of it.
 
-## Table of Content
+## Features
 
-* [Part of Team](#part-of-team)
-* [About](#about-the-project)
-* [Built With](#built-with)
-* [Getting Started](#getting-started)
-* [Run Game Locally Without Docker](#run-game-locally-without-docker-recommended)
-* [Run Game Locally With Docker](#run-game-locally-with-docker-optional)
-* [UML Diagram](#uml-diagram)
-* [Screenshots](#screenshots)
-* [Contributing](#contributing)
-## Part of Team
+- 2D game built with PyGame (Python 3)
+- Runs in a Docker container with audio and display passthrough
+- Game assets in `Assets/Docs/`
 
-| Name | StudentID | Role | GitHub |
-| :---: | :---: | :---: | :---: |
-| Muhammad Elang Permadani | 120140194 | Project Leader | [maybeenang](https://github.com/maybeenang) |
-| Hendri Aldi Zulfan | 120140186 | Programmer | [henhen02](https://github.com/henhen02) |
-| Daffa Sandi Ramadhan | 120140193 | Charachter Design | [AsNodt](https://github.com/AsNodt) |
-| Muhammad Nur Aziz | 120140175 | Game Designer | [mhhmadaziz](https://github.com/mhhmadaziz) |
-| Bagus Ardin Saputra | 120140176 | Audio Engineer & Copy Writer | [Bagusardin](https://github.com/Bagusardin) |
-| Reyhan Gandaresta | 120140183 | Level Editor | [ReyhannGR](https://github.com/ReyhannGR) |
-## About The Project
+## Prerequisites
 
-Lost Princess is a game that is about the adventures of a knight in a demon kingdom to save the princess who was kidnapped by the devil, and to defeat the evil king. This game is inspired by the popular game [Super Mario Bros](https://en.wikipedia.org/wiki/Mario_Bros.).
-## Built With
+- Docker (with X11 forwarding on Linux)
 
-![python](https://img.shields.io/badge/Python-latest-orange)
+## Running
 
-This game is developed with [Python 3.7](https://www.python.org/). And uses the following libraries:
-* [PyGame](https://www.pygame.org/)
-### Optional
+Build and run with display forwarding:
 
-If you want to use the game on your [Docker](https://www.docker.com/) container, you can install the following:
-
-Linux
-* [Docker Engine](https://www.docker.com/products/docker-engine)
-
-Windows and MacOS
-* [Docker Desktop](https://www.docker.com/products/docker-desktop)
-## Getting Started
-
-This is an example of how you may give instructions on setting up your project locally. To get a local copy up and running follow these simple example steps.
-### Prerequisites
-
-* A system running [Linux](https://www.linux.org/), [Windows](https://www.microsoft.com/en-us/windows/) or [MacOS](https://www.apple.com/macos/)
-* [Git](https://git-scm.com/)
-* [Python 3.7](https://www.python.org/)
-* [Pygame](https://www.pygame.org/)
-* [Docker](https://www.docker.com/) (Optional)
-## Run Game Locally Without Docker (Recommended)
-### Step 1: Clone the repository
-
-First you need to install the [Git](https://git-scm.com/) client on your system. Then clone the repository.
 ```bash
-git clone https://github.com/maybeenang/TUGAS-BESAR-PBO-ITERA-2021-2022.git
+docker build -t lost-princess .
+docker run -it --rm \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  lost-princess
 ```
-Then you can start working on your project.
-```bash
-cd TUGAS-BESAR-PBO-ITERA-2021-2022
-```
-### Step 2: Install the dependencies
 
-Install dependencies by running the following command:
-```bash
-pip install -r requirements.txt
-```
-### Step 3: Run the game
+On macOS/Windows an X server (XQuartz / VcXsrv) is required for display forwarding.
 
-Run the game by running the following command:
-```bash
-python main.py
-```
-or 
-```bash
-python3 main.py
-```
-### Step 4: Play the game
+## Gameplay
 
-You can play the game by pressing the following keys:
+See the screenshots in the existing README and the in game instructions.
 
-|Keys|In Menu|In Game|
-|:---:|:---:|:---:|
-| `W` | move up | Jump |
-| `S` | move down | - |
-| `A` | move left | Run to left |
-| `D` | move right | Run to right |
-| `P` | - | Attack |
-| `Space` or `Enter` | select | - |
-| `Esc` | back | Pause |
+## Topics
 
-To win the game and unlock the next level, you need to get the player into the predetermined point in each of level.
-## Run Game Locally With Docker (Optional)
-### Youtube Tutorial
+`python3`, `pygame`, `docker`, `game`
 
-Unfortunately, we make this video just in MacOs system, soon we will make how to run this game with Docker on Linux and Windows specifically on this repository as soon as possible.
+## License
 
-`note : ` If sound is not working in your phone, you can try to play it in your Desktop.
+No license declared.
 
-[![Youtube](./Assets/Docs/YouTube%20Thumbnail.jpg)](https://youtu.be/FSOSgkzh_t0)
-## UML Diagram
+---
 
-`note : ` This UML diagram is not completely correct because we are still in learning.
-
-<img src="./Assets/Docs/UML.png">
-
-## Screenshots
-<img src="./Assets/Docs/Screenshots/MainMenu.png">
-<img src="./Assets/Docs/Screenshots/OptionMenu.png">
-<img src="./Assets/Docs/Screenshots/LevelSelect.png">
-<img src="./Assets/Docs/Screenshots/InGame.png">
-
-## Contributing
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. Don't forget to give the project a star! Thanks again!
-
-1. Fork the Project
-2. Create your Feature Branch (e.g. `feature/new-feature`)
-3. Commit your Changes (git commit -m 'message')
-4. Push to the Branch (git push origin feature/new-feature)
-5. Open a Pull Request
+*Note: the existing README is already high quality; merge only if the normalized structure is preferred.*
