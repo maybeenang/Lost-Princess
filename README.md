@@ -1,10 +1,10 @@
 # Lost Princess
 
-**Lost Princess** by Dorblezeez Company: a PyGame platformer game packaged to run **in Docker**, so it can be played without installing Python or PyGame locally. The existing README is already detailed with images; this PR adds a normalized English structure on top of it.
+A 2D platformer game by **Dorblezeez Company**, built with **PyGame (Python 3)** and packaged to run **in Docker**, so it plays without installing Python or PyGame locally.
 
 ## Features
 
-- 2D game built with PyGame (Python 3)
+- 2D platformer gameplay with PyGame
 - Runs in a Docker container with audio and display passthrough
 - Game assets in `Assets/Docs/`
 
@@ -28,7 +28,7 @@ On macOS/Windows an X server (XQuartz / VcXsrv) is required for display forwardi
 
 ## Gameplay
 
-See the screenshots in the existing README and the in game instructions.
+See the screenshots in the repository and the in game instructions.
 
 ## Topics
 
@@ -37,7 +37,3 @@ See the screenshots in the existing README and the in game instructions.
 ## License
 
 No license declared.
-
----
-
-*Note: the existing README is already high quality; merge only if the normalized structure is preferred.*
